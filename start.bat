@@ -8,6 +8,13 @@ if not exist backend\.env (
 )
 
 if not exist frontend\dist (
+  where npm >nul 2>nul
+  if errorlevel 1 (
+    echo [错误] 未找到 npm。请安装 Node.js 并加入 PATH，然后执行：
+    echo        cd frontend ^&^& npm install ^&^& npm run build
+    pause
+    exit /b 1
+  )
   echo [提示] 未发现前端构建产物，正在构建...
   pushd frontend
   call npm install --no-audit --no-fund
