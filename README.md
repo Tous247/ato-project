@@ -151,12 +151,27 @@ Ato/
 
 ## 十、版本与仓库
 
-- 当前版本：`v1.0`（详细提交号见 Word 报告第 8 节）
-- Gitee 仓库：`（提交前填写：https://gitee.com/你的账号/studycard-ai ）`
+- 当前版本：`v1.0`（Git tag `v1.0`，提交号 `583f1ce`，分支 `master`）
+- 已配置远程：`origin` → `git@github.com:Tous247/ato-project.git`
+- **Gitee 仓库（作业要求，需手动创建后推送）**：`（待填写）https://gitee.com/你的账号/ato-project`
+
+推送到 Gitee 的步骤（在项目根目录执行）：
+
+```bash
+# 1) 先在 gitee.com 新建一个空仓库（不要勾选自动生成 README）
+git remote add gitee https://gitee.com/你的账号/ato-project.git
+git push gitee master
+git push gitee --tags          # 推送 v1.0 标签
+```
+
+> 若希望分支名为 `main`：`git branch -M main && git push gitee main`，报告中的提交号与分支名需保持一致。
 
 ## 十一、注意事项
 
 1. 首次运行会自动创建 `backend/studycard.db`，请勿把它提交到仓库（已在 `.gitignore` 中）；
 2. 演示前建议执行一次 `python docs/smoke_live.py`，确认 14 项冒烟全部 PASS；
 3. 截图时请对 `.env`、Key、账号信息打码；
-4. 若 8000 端口被占用，可修改 `backend/run.py` 中的端口，并同步修改 `frontend/vite.config.js` 的代理地址。
+4. 若 8000 端口被占用，可修改 `backend/run.py` 中的端口，并同步修改 `frontend/vite.config.js` 的代理地址；
+5. 仓库 `.gitignore` 已排除 `.env`、`*.db`、`node_modules/`、`frontend/dist/`，提交前可用 `git status` 复核；
+6. 本机 Git 位于 `D:\browserDownload\git\Git\cmd\git.exe`（未加入全局 PATH 时需用完整路径调用）。
+
