@@ -151,7 +151,7 @@ Ato/
 
 ## 十、版本与仓库
 
-- 当前版本：`v1.0`（Git tag `v1.0`，提交号 `583f1ce`，分支 `master`）
+- 当前版本：`v1.0`（Git tag `v1.0`，tag 指向最终提交；具体提交号以仓库页面/`git log` 为准，分支 `master`）
 - 已配置远程：`origin` → `git@github.com:Tous247/ato-project.git`
 - **Gitee 仓库（作业要求，需手动创建后推送）**：`（待填写）https://gitee.com/你的账号/ato-project`
 
