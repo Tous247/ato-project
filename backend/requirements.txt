@@ -1,0 +1,11 @@
+# 后端依赖（Python 3.11+，本机实测 3.13.15）
+fastapi>=0.115
+uvicorn>=0.34
+SQLAlchemy>=2.0
+httpx>=0.27
+pytest>=8
+
+# 说明：
+# 1) 密码哈希使用标准库 hashlib.scrypt，登录令牌使用标准库 hmac，未引入 passlib/pyjwt；
+# 2) DeepSeek 调用使用 httpx；
+# 3) 本机实测安装版本：fastapi 0.165.0 / uvicorn 0.54.0 / SQLAlchemy 2.1.9 / pydantic 2.14.4 / httpx 0.28.1 / pytest 9.2.0

@@ -1,0 +1,27 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ===== 敏感配置（务必不要提交）=====
+.env
+*.env.local
+
+# ===== 本地数据库 =====
+*.db
+*.db-journal
+*.sqlite
+
+# ===== 前端 =====
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
