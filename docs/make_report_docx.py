@@ -24,7 +24,7 @@ from docx.shared import Cm, Pt
 
 DOCS = Path(__file__).resolve().parent
 SRC = DOCS / "报告正文.md"
-OUT = DOCS / "学号_姓名_学卡AI_报告.docx"
+OUT = DOCS / "学号_姓名_学卡AI智能学习卡片系统.docx"
 IMAGES = DOCS / "evidence" / "ui"
 
 INLINE_RE = re.compile(r"(\*\*.+?\*\*|`[^`]+`)")
@@ -180,6 +180,25 @@ def add_picture(doc: Document, alt: str, target: Path) -> None:
     add_inline(caption, alt, size=9)
 
 
+def add_placeholder(doc: Document, lines: list[str]) -> None:
+    """渲染"插图位"说明框：黄色底、带边框，方便本人手工粘图。"""
+    table = doc.add_table(rows=1, cols=1)
+    table.style = "Table Grid"
+    cell = table.cell(0, 0)
+    shade_cell(cell, "FFF7E6")
+    cell.text = ""
+    first = True
+    for index, line in enumerate(lines):
+        par = cell.paragraphs[0] if first else cell.add_paragraph()
+        first = False
+        par.paragraph_format.space_after = Pt(2)
+        add_inline(par, line, size=9.5)
+        if index == 0:
+            for run in par.runs:
+                run.bold = True
+    doc.add_paragraph()
+
+
 def build_converter(doc: Document) -> None:
     lines = SRC.read_text(encoding="utf-8").splitlines()
     i = 0
@@ -191,6 +210,15 @@ def build_converter(doc: Document) -> None:
             alt, rel = image.group(1), image.group(2)
             add_picture(doc, alt, (SRC.parent / rel).resolve())
             i += 1
+            continue
+
+        if line.startswith("【插图位"):
+            block = [line]
+            i += 1
+            while i < len(lines) and lines[i].strip() and not lines[i].startswith("【插图位"):
+                block.append(lines[i].strip())
+                i += 1
+            add_placeholder(doc, block)
             continue
 
         if line.startswith("```"):
