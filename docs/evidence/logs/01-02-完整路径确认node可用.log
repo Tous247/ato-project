@@ -1,0 +1,4 @@
+﻿NODE=v26.13.1
+NPM=11.20.0
+NPX_EXISTS=True
+NODE_DIR=node_cache,node_global,node_modules,install_tools.bat,node.exe,nodevars.bat,npm,npm.cmd,npm.ps1,npx,npx.cmd,npx.ps1

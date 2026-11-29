@@ -365,8 +365,14 @@ def main() -> None:
 
     build_converter(doc)
 
-    doc.save(OUT)
-    print(f"已生成：{OUT}")
+    try:
+        doc.save(OUT)
+        print(f"已生成：{OUT}")
+    except PermissionError:
+        alt = OUT.with_name(OUT.stem + "_new" + OUT.suffix)
+        doc.save(alt)
+        print(f"原文件被 Word/WPS 占用，已另存为：{alt}")
+        print("请在关闭文档后删除旧文件，把该文件重命名为正式文件名。")
     print("下一步：重命名为「学号_姓名_项目名称.docx」→ 更新目录域 → 按编号插入截图 → 补写第 7 章个人总结。")
 
 

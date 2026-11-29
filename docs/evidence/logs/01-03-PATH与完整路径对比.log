@@ -1,0 +1,11 @@
+PS> node --version
+v26.13.1
+
+PS> D:\browserDownload\nodeJs\node.exe --version
+v26.13.1
+
+PS> npm --version
+11.20.0
+
+PS> D:\browserDownload\nodeJs\npm.cmd --version
+11.20.0
