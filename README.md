@@ -143,11 +143,19 @@ Ato/
 │  └─ run.py
 ├─ frontend/              Vue3 + Vite（登录/卡组/详情/复习/统计）
 ├─ docs/
-│  ├─ 项目书.md
+│  ├─ 报告正文.md          报告正文（段落为主，表格仅用于必要处）
+│  ├─ 学号_姓名_学卡AI_报告.docx  生成的 WPS/Word 报告（含 13 张截图）
+│  ├─ 项目书.md            需求、方案、验收与问题记录
+│  ├─ 工具使用说明.md      对应作业「工具使用要求」四条
 │  ├─ 测试用例表.md
 │  ├─ 证据索引.md
-│  ├─ smoke_live.py       端到端冒烟脚本
-│  └─ smoke_result.txt    最近一次冒烟结果
+│  ├─ 提交清单.md          按评分标准逐条自检
+│  ├─ make_report_docx.py  md → docx 生成脚本
+│  ├─ ui_capture.py        Playwright 自动截图
+│  ├─ seed_demo.py         演示数据
+│  ├─ ai_smoke.py          一次真实 DeepSeek 调用记录
+│  ├─ smoke_live.py        端到端冒烟脚本
+│  └─ smoke_result.txt     最近一次冒烟结果
 ├─ start.bat
 └─ README.md
 ```

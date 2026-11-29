@@ -23,8 +23,9 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
 DOCS = Path(__file__).resolve().parent
-SRC = DOCS / "项目书.md"
-OUT = DOCS / "报告骨架_学号_姓名_学卡AI.docx"
+SRC = DOCS / "报告正文.md"
+OUT = DOCS / "学号_姓名_学卡AI_报告.docx"
+IMAGES = DOCS / "evidence" / "ui"
 
 INLINE_RE = re.compile(r"(\*\*.+?\*\*|`[^`]+`)")
 CENTER = WD_ALIGN_PARAGRAPH.CENTER
@@ -156,8 +157,8 @@ def build_cover(doc: Document) -> None:
     note = doc.add_paragraph()
     note.alignment = CENTER
     run = note.add_run(
-        "说明：本文件由 docs/make_report_docx.py 依据 docs/项目书.md 自动生成框架；"
-        "「图X-XX」处为截图插入位置，请按 docs/证据索引.md 补图；个人总结请本人撰写。"
+        "本报告由 docs/make_report_docx.py 依据 docs/报告正文.md 生成，插图取自 docs/evidence/ui/ 的真实运行截图；"
+        "封面信息与 Gitee 链接请在提交前补填。"
     )
     run.font.size = Pt(9)
     run.italic = True
@@ -165,11 +166,32 @@ def build_cover(doc: Document) -> None:
     doc.add_page_break()
 
 
+def add_picture(doc: Document, alt: str, target: Path) -> None:
+    """插入截图并居中，图注放在图下方（Word/WPS 均可直接显示）。"""
+    if not target.exists():
+        par = doc.add_paragraph()
+        add_inline(par, f"【待补图】{alt}（未找到文件 {target.name}）")
+        return
+    width = Cm(7.2) if "窄屏" in target.name else Cm(14.5)
+    doc.add_picture(str(target), width=width)
+    doc.paragraphs[-1].alignment = CENTER
+    caption = doc.add_paragraph()
+    caption.alignment = CENTER
+    add_inline(caption, alt, size=9)
+
+
 def build_converter(doc: Document) -> None:
     lines = SRC.read_text(encoding="utf-8").splitlines()
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()
+
+        image = re.match(r"^!\[(.*?)\]\((.+?)\)\s*$", line)
+        if image:
+            alt, rel = image.group(1), image.group(2)
+            add_picture(doc, alt, (SRC.parent / rel).resolve())
+            i += 1
+            continue
 
         if line.startswith("```"):
             block: list[str] = []
@@ -342,7 +364,6 @@ def main() -> None:
     doc.add_page_break()
 
     build_converter(doc)
-    build_appendix(doc)
 
     doc.save(OUT)
     print(f"已生成：{OUT}")
