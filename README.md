@@ -93,7 +93,10 @@ npm run dev        # http://127.0.0.1:5173 ，/api 由 Vite 代理到 8000
 | 工具 | 使用位置 | 说明 |
 |---|---|---|
 | TRAE | 开发全过程 | 生成脚手架、按文件引用改代码、读报错定位问题、生成测试与 README；对话截图见 `docs/evidence/` |
-| DeepSeek API | 产品运行时（`backend/app/ai_client.py`） | `POST {DEEPSEEK_BASE_URL}/chat/completions`，`model=deepseek-chat`，`temperature=0.3`，`response_format={"type":"json_object"}` |
+| Cline（VS Code 扩展） | 开发全过程 | 以 `OpenAI Compatible` 接入 DeepSeek，对话式主力开发；配置截图见 `docs/evidence/` |
+| DeepSeek API | 开发期 + 产品运行时 | 开发期使用 `deepseek-flash`（累计 158 次请求 / 30,304,681 tokens）；产品运行时由 `DEEPSEEK_MODEL` 决定（默认 `deepseek-chat`） |
+
+**详细说明**：`docs/工具使用说明.md`（含四条工具要求逐条对应、配置表、调用链、脱敏清单）。
 
 **密钥安全**：Key 只从服务端 `.env` 读取，前端永不接触；`.env` 已被 `.gitignore` 忽略；
 `/api/ai/status` 与日志只输出掩码（如 `sk-abc1****wxyz`）；仓库仅提供 `.env.example`。
