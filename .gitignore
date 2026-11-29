@@ -20,6 +20,13 @@ node_modules/
 frontend/dist/
 npm-debug.log*
 
+# ===== 测试与临时文件 =====
+.coverage
+coverage.xml
+htmlcov/
+~$*
+*.tmp
+
 # ===== 编辑器 / 系统 =====
 .vscode/
 .idea/
