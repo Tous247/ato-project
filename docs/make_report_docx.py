@@ -283,10 +283,38 @@ def build_converter(doc: Document) -> None:
         i += 1
 
 
-def add_toc_field(doc: Document) -> None:
-    """插入 Word 目录域（打开后右键更新域即可）。"""
-    par = doc.add_paragraph()
-    run = par.add_run()
+def collect_entries() -> list[tuple[int, str]]:
+    """从报告正文中抽取章节标题（## → 一级，### → 二级）。"""
+    entries: list[tuple[int, str]] = []
+    for line in SRC.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^(#{2,3})\s+(.*)$", line.strip())
+        if not m:
+            continue
+        level, text = len(m.group(1)) - 1, m.group(2).strip()
+        entries.append((level, text))
+    return entries
+
+
+def _toc_entry(par, level: int, text: str) -> None:
+    par.paragraph_format.space_after = Pt(3)
+    par.paragraph_format.left_indent = Cm(0 if level == 1 else 0.75)
+    run = par.add_run(text)
+    run.font.size = Pt(11 if level == 1 else 10)
+    run.bold = level == 1
+    _cjk(run, "微软雅黑" if level == 1 else "宋体")
+
+
+def add_toc(doc: Document, entries: list[tuple[int, str]]) -> None:
+    """插入 Word 自动目录域，并预置静态条目（打开即可见，更新后带页码）。"""
+    hint = doc.add_paragraph()
+    hint.paragraph_format.space_after = Pt(6)
+    run = hint.add_run("（自动目录：在 WPS 中右键此处 → 更新目录，即可生成页码；条目已预置，可直接使用）")
+    run.font.size = Pt(9)
+    run.italic = True
+    _cjk(run, "宋体")
+
+    first = doc.add_paragraph()
+    head = first.add_run()
     begin = OxmlElement("w:fldChar")
     begin.set(qn("w:fldCharType"), "begin")
     instr = OxmlElement("w:instrText")
@@ -294,12 +322,21 @@ def add_toc_field(doc: Document) -> None:
     instr.text = r'TOC \o "1-3" \h \z \u'
     sep = OxmlElement("w:fldChar")
     sep.set(qn("w:fldCharType"), "separate")
-    hint = OxmlElement("w:t")
-    hint.text = "（右键此处 → 更新域 → 生成目录）"
+    for node in (begin, instr, sep):
+        head._r.append(node)
+
+    level0, text0 = entries[0]
+    _toc_entry(first, level0, text0)
+
+    for level, text in entries[1:]:
+        par = doc.add_paragraph()
+        _toc_entry(par, level, text)
+
+    tail = doc.add_paragraph()
+    end_run = tail.add_run()
     end = OxmlElement("w:fldChar")
     end.set(qn("w:fldCharType"), "end")
-    for node in (begin, instr, sep, hint, end):
-        run._r.append(node)
+    end_run._r.append(end)
 
 
 def build_appendix(doc: Document) -> None:
@@ -388,7 +425,7 @@ def main() -> None:
 
     build_cover(doc)
     add_heading(doc, "目　录", 1)
-    add_toc_field(doc)
+    add_toc(doc, collect_entries())
     doc.add_page_break()
 
     build_converter(doc)
