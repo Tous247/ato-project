@@ -94,7 +94,7 @@ npm run dev        # http://127.0.0.1:5173 ，/api 由 Vite 代理到 8000
 |---|---|---|
 | TRAE | 开发全过程 | 生成脚手架、按文件引用改代码、读报错定位问题、生成测试与 README；对话截图见 `docs/evidence/` |
 | Cline（VS Code 扩展） | 开发全过程 | 以 `OpenAI Compatible` 接入 DeepSeek，对话式主力开发；配置截图见 `docs/evidence/` |
-| DeepSeek API | 开发期 + 产品运行时 | 开发期使用 `deepseek-flash`（累计 158 次请求 / 30,304,681 tokens）；产品运行时由 `DEEPSEEK_MODEL` 决定（默认 `deepseek-chat`） |
+| DeepSeek API | 开发期 + 产品运行时 | 开发期使用 `deepseek-flash`（累计 228 次请求 / 57,592,313 tokens）；产品运行时由 `DEEPSEEK_MODEL` 决定（默认 `deepseek-chat`） |
 
 **详细说明**：`docs/工具使用说明.md`（含四条工具要求逐条对应、配置表、调用链、脱敏清单）。
 
