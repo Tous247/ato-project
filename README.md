@@ -162,20 +162,19 @@ Ato/
 
 ## 十、版本与仓库
 
-- 当前版本：`v1.0`（Git tag `v1.0`，tag 指向最终提交；具体提交号以仓库页面/`git log` 为准，分支 `master`）
-- 已配置远程：`origin` → `git@github.com:Tous247/ato-project.git`
-- **Gitee 仓库（作业要求，需手动创建后推送）**：`（待填写）https://gitee.com/你的账号/ato-project`
-
-推送到 Gitee 的步骤（在项目根目录执行）：
+- 当前版本：`v1.0`（Git tag `v1.0` → 提交 `6209332`；其后 `main` 为文档整理类提交，最新提交号见仓库页面）
+- 已推送远程：**<https://github.com/Tous247/ato-project>**（公开，可匿名访问）
+- 提交总数：15 次；仓库根目录含 `backend/`、`frontend/`、`docs/`、`start.bat` 等 8 项
+- **Gitee（作业要求，待补）**：建空仓库后把本机同一把 SSH 公钥加到「设置 → SSH 公钥」，然后：
 
 ```bash
-# 1) 先在 gitee.com 新建一个空仓库（不要勾选自动生成 README）
-git remote add gitee https://gitee.com/你的账号/ato-project.git
-git push gitee master
-git push gitee --tags          # 推送 v1.0 标签
+git remote add gitee git@gitee.com:账号/仓库名.git
+git push -u gitee main
+git push gitee --tags
 ```
 
-> 若希望分支名为 `main`：`git branch -M main && git push gitee main`，报告中的提交号与分支名需保持一致。
+> 若 Gitee 的 SSH 不可用，改用 HTTPS + 私人令牌（`https://gitee.com/profile/personal_access_tokens`，勾 `projects`）。
+> 提交号与分支名请与报告第八章保持一致。
 
 ## 十一、注意事项
 
